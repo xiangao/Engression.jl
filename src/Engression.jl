@@ -34,7 +34,7 @@ end
 """
     StoLayer(in_dim, out_dim, noise_dim; act=relu)
 
-A stochastic layer that concatenates Gaussian noise to the input.
+We add columns of Gaussian noise to the input in this layer.
 """
 struct StoLayer
     linear::Dense
@@ -103,7 +103,7 @@ end
 """
     engression(x, y; kwargs...)
 
-Fits an engression model. x and y should be (obs, dim) matrices or vectors.
+To fit engression give us x and y with one row per observation and one column per dimension. We can also use vectors.
 """
 function engression(x_raw, y_raw;
                     num_layers=3, hidden_dim=100, noise_dim=10,
@@ -215,8 +215,8 @@ end
 """
     predict(engressor, x; target="mean", sample_size=100)
 
-Predict quantities from the distribution. target can be "mean", "median", or a quantile (0.1).
-Returns an (obs, out_dim) matrix.
+What if we want the tenth percentile? Set target to 0.1. We can also ask for the “mean” or
+“median”. We get an (obs, out_dim) matrix.
 """
 function predict(eng::Engressor, x_raw; target="mean", sample_size=500)
     samples = sample(eng, x_raw, sample_size=sample_size)
